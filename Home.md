@@ -39,24 +39,24 @@ package ${PACKAGE_NAME};
 import com.artemis.annotations.Wire;
 import se.feomedia.orion.Executor;
 import se.feomedia.orion.OperationTree;
+import se.feomedia.orion.operation.SingleUseOperation;
 
 #set( $executor = $NAME.replaceAll("Operation", "Executor"))
 public class ${NAME} extends SingleUseOperation {
 
-	@Override
-	public Class<? extends Executor> executorType() {
-		return ${executor}.class;
-	}
+    @Override
+    public Class<? extends Executor> executorType() {
+        return ${executor}.class;
+    }
 
-	@Wire
-	public static class ${executor} extends SingleUseExecutor<${NAME}> {
-		@Override
-		protected void act(${NAME} op, OperationTree node) {
-			
-		}
-	}
+    @Wire
+    public static class ${executor} extends SingleUseExecutor<${NAME}> {
+        @Override
+        protected void act(${NAME} op, OperationTree node) {
+
+        }
+    }
 }
-    
 ```
 
 #### TemporalOperation
