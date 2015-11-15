@@ -1,0 +1,101 @@
+## Anatomy of an Operation
+
+Each operation type is bundled together with an Executor. Operations are the _pure data_ part, while Executors performs the logic, similar to how components and entity systems work. 
+
+Executors must be annotated with `@Wire`, even if they don't inject any fields. Instantiation and injection happen only once per type and world - one Executor can act on multiple operations, so refrain from storing per-Operation state in Executors. Failing to do so additionally breaks serialization.
+
+
+```java
+Entity e = ...
+sequence(
+    parallel(
+        sequence(
+            moveTo(xy(x, y)), // project-specific
+            moveBy(xy(0, type.size)), // project-specific
+            moveBy(xy(0, -type.size), seconds(.6f), bounceOut)
+        ),
+        sequence(
+            sizeTo(xy(-1, 0)), // project-specific
+            delay(seconds(.2f)),
+            sizeTo(xy(-1, type.size), seconds(.4f), swing)
+        )
+    ),
+    sendEvent(POPUP_ANIMATION_DONE) // project-specific
+).register(e);
+```
+
+To keep the syntax lean, statically import all operation methods. `se.feomedia.orion.OperationFactory` contains static methods for core operations.
+
+#### Core Operation Types
+- __`ParentingOperation:`__ hosts child operations. Core operations: Sequence, Parallel, IfElse, Repeat
+- __`SingleUseOperation:`__ runs only once. Core operations: Kill
+- __`TemporalOperation`:__ have duration. Core operations: Delay
+- __`Operation`:__ is the most raw form and basis for all other operation types. Core operation: DelayTick, Zero
+
+#### A minimal operations factory
+
+As artemis-odb doesn't ship with any pre-defined components, project-specific operations tend to outnumber core operations. It is recommended to put all custom operations into a factory class:
+
+```java
+public final class MyOperations {
+    private MyOperations() {}
+
+    public static MoveByOperation moveBy(Vector2 destination,
+                                         float duration,
+                                         Interpolation interpolation) {
+
+        // allocate operation from OperationFactory#operation
+        MoveByOperation op = operation(MoveByOperation.class);
+        // OperationFactory#configure temporal operation
+        configure(op, duration, interpolation);
+        op.dest.set(destination);
+
+        return op;
+    }
+
+    public static MoveByOperation moveBy(Vector2 destination) {
+        return moveBy(destination, 0, Interpolation.linear);
+    }
+
+    // more operations
+}
+```
+
+Operations come in few different forms. The above `MoveBy` operation could look something like:
+
+```java
+public class MoveByOperation extends TemporalOperation {
+    final Vector2 src = new Vector2();
+    final Vector2 dest = new Vector2();
+
+    @Override
+    public Class<? extends Executor> executorType() {
+        return MoveByExecutor.class;
+    }
+
+    @Override
+    public void reset() {
+        super.reset();
+        src.setZero();
+        dest.setZero();
+    }
+
+    @Wire
+    public static class MoveByExecutor extends TemporalOperation.TemporalExecutor<MoveByOperation> {
+        private ComponentMapper<Position> positionMapper;
+
+        @Override
+        protected void begin(MoveByOperation op, OperationTree node) {
+            super.begin(op, node);
+            op.src.set(positionMapper.get(op.entityId).xy);
+            op.dest.add(op.src);
+        }
+
+        @Override
+        protected void act(float delta, float percent, MoveByOperation op, OperationTree node) {
+            Vector2 pos = positionMapper.get(op.entityId).xy;
+            pos.set(op.src).interpolate(op.dest, percent, op.interpolation);
+        }
+    }
+}
+```
