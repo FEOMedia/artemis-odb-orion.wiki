@@ -80,8 +80,7 @@ public class ${NAME} extends TemporalOperation {
 	@Wire
 	public static class ${executor} extends TemporalOperation.TemporalExecutor<${NAME}> {
 		@Override
-		protected float act(float delta, float percent, ${NAME} op, OperationTree node) {
-			return op.acc - op.duration;
+		protected void act(float delta, float percent, ${NAME} op, OperationTree node) {
 		}
 	}
 }
