@@ -32,7 +32,7 @@ backend.register(OperationTree.class,
 worldSerializer.setSerializer(backend);
 ```
 
-#### Style
+## Style
 
 ```java
 import static se.feomedia.orion.OperationFactory.*;
@@ -57,7 +57,7 @@ sequence(
 
 To keep the syntax lean, statically import all operation methods. `se.feomedia.orion.OperationFactory` contains static methods for core operations. Projects are expected to provide their own factories, with operations acting on component types local to the project.
 
-#### Core Abstract Operation Types
+## Core Abstract Operation Types
 - __`ParentingOperation:`__ host child operations.
   - __Core operations:__ `SequenceOperatino`, `ParallelOperation`, `IfElseOperation`, `RepeatOperation`
 - __`SingleUseOperation:`__ run only once.
@@ -67,7 +67,7 @@ To keep the syntax lean, statically import all operation methods. `se.feomedia.o
 - __`Operation`:__ is the most raw form and basis for all other operation types.
   - __Core operations:__ `DelayTickOperation`, `ZeroOperation`
 
-#### A Minimal Operations Factory
+## A Minimal Operations Factory
 
 As artemis-odb doesn't ship with any pre-defined components, project-specific operations tend to outnumber core operations. It is recommended to put all custom operations into a factory class:
 
