@@ -74,7 +74,9 @@ public final class MyOperations {
 Operations come in a few different forms. The above `MoveBy` operation could look something like:
 
 ```java
-public class MoveByOperation extends TemporalOperation {
+public class MoveByOperation
+        extends TemporalOperation {
+
     final Vector2 src = new Vector2();
     final Vector2 dest = new Vector2();
 
@@ -91,7 +93,9 @@ public class MoveByOperation extends TemporalOperation {
     }
 
     @Wire
-    public static class MoveByExecutor extends TemporalOperation.TemporalExecutor<MoveByOperation> {
+    public static class MoveByExecutor
+            extends TemporalOperation.TemporalExecutor<MoveByOperation> {
+
         private ComponentMapper<Position> positionMapper;
 
         @Override
@@ -102,7 +106,11 @@ public class MoveByOperation extends TemporalOperation {
         }
 
         @Override
-        protected void act(float delta, float percent, MoveByOperation op, OperationTree node) {
+        protected void act(float delta,
+                           float percent,
+                           MoveByOperation op,
+                           OperationTree node) {
+
             Vector2 pos = positionMapper.get(op.entityId).xy;
             pos.set(op.src).interpolate(op.dest, percent, op.interpolation);
         }
