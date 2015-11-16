@@ -47,6 +47,8 @@ To keep the syntax lean, statically import all operation methods. `se.feomedia.o
 As artemis-odb doesn't ship with any pre-defined components, project-specific operations tend to outnumber core operations. It is recommended to put all custom operations into a factory class:
 
 ```java
+import static se.feomedia.orion.OperationFactory.*;
+
 public final class MyOperations {
     private MyOperations() {}
 
