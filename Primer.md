@@ -71,7 +71,7 @@ public final class MyOperations {
 }
 ```
 
-Operations come in few different forms. The above `MoveBy` operation could look something like:
+Operations come in a few different forms. The above `MoveBy` operation could look something like:
 
 ```java
 public class MoveByOperation extends TemporalOperation {
