@@ -27,7 +27,7 @@ sequence(
 
 To keep the syntax lean, statically import all operation methods. `se.feomedia.orion.OperationFactory` contains static methods for core operations. Projects are expected to provide their own factories, with operations acting on component types local to the project.
 
-#### Core Operation Types
+#### Core Abstract Operation Types
 - __`ParentingOperation:`__ host child operations.
   - __Core operations:__ `SequenceOperatino`, `ParallelOperation`, `IfElseOperation`, `RepeatOperation`
 - __`SingleUseOperation:`__ run only once.
