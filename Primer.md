@@ -6,9 +6,6 @@ Executors must be annotated with `@Wire`, even if they don't inject any fields. 
 
 `OperationSystem` must be added to the world for operations to come into effect.
 
-```java
-
-```
 
 #### Style
 
