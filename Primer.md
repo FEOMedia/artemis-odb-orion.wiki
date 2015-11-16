@@ -6,6 +6,31 @@ Executors must be annotated with `@Wire`, even if they don't inject any fields. 
 
 `OperationSystem` must be added to the world for operations to come into effect.
 
+## Initial code boilerplate
+```java
+World world = new World(new WorldConfiguration()
+    .setSystem(OperationSystem.class)
+// ... and so on
+```
+
+#### boilerplate with serialization configured
+```java
+World world = new World(new WorldConfiguration()
+    .setSystem(OperationSystem.class)
+    .setSystem(WorldSerializationManager.class)
+// ... and so on
+
+WorldSerializationManager worldSerializer =
+    world.getSystem(WorldSerializationManager.class);
+
+JsonArtemisSerializer backend =
+    new JsonArtemisSerializer(world);
+backend.prettyPrint(true);
+InterpolationSerializer.registerAll(backend);
+backend.register(OperationTree.class,
+    new OperationTreeSerializer(world));
+worldSerializer.setSerializer(backend);
+```
 
 #### Style
 
