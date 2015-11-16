@@ -4,9 +4,17 @@ Each operation type is bundled together with an Executor. Operations are the _pu
 
 Executors must be annotated with `@Wire`, even if they don't inject any fields. Instantiation and injection happen only once per type and world - one Executor can act on multiple operations, so refrain from storing per-Operation state in Executors. Failing to do so additionally breaks serialization.
 
+`OperationSystem` must be added to the world for operations to come into effect.
+
+```java
+
+```
+
 #### Style
 
 ```java
+import static se.feomedia.orion.OperationFactory.*;
+
 Entity e = ...
 sequence(
     parallel(
