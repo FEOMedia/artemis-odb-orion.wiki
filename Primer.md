@@ -74,8 +74,7 @@ public final class MyOperations {
 Operations come in a few different forms. The above `MoveBy` operation could look something like:
 
 ```java
-public class MoveByOperation
-        extends TemporalOperation {
+public class MoveByOperation extends TemporalOperation {
 
     final Vector2 src = new Vector2();
     final Vector2 dest = new Vector2();
