@@ -42,7 +42,7 @@ To keep the syntax lean, statically import all operation methods. `se.feomedia.o
 - __`Operation`:__ is the most raw form and basis for all other operation types.
   - __Core operations:__ `DelayTickOperation`, `ZeroOperation`
 
-#### A minimal operations factory
+#### A Minimal Operations Factory
 
 As artemis-odb doesn't ship with any pre-defined components, project-specific operations tend to outnumber core operations. It is recommended to put all custom operations into a factory class:
 
