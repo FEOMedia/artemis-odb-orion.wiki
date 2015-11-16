@@ -25,7 +25,7 @@ sequence(
 ).register(e);
 ```
 
-To keep the syntax lean, statically import all operation methods. `se.feomedia.orion.OperationFactory` contains static methods for core operations.
+To keep the syntax lean, statically import all operation methods. `se.feomedia.orion.OperationFactory` contains static methods for core operations. Projects are expected to provide their own factories, with operations acting on component types local to the project.
 
 #### Core Operation Types
 - __`ParentingOperation:`__ hosts child operations. Core operations: Sequence, Parallel, IfElse, Repeat
