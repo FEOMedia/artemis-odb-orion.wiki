@@ -59,7 +59,7 @@ To keep the syntax lean, statically import all operation methods. `se.feomedia.o
 
 ## Core Abstract Operation Types
 - __`ParentingOperation:`__ host child operations.
-  - __Core operations:__ `SequenceOperatino`, `ParallelOperation`, `IfElseOperation`, `RepeatOperation`
+  - __Core operations:__ `SequenceOperation`, `ParallelOperation`, `IfElseOperation`, `RepeatOperation`
 - __`SingleUseOperation:`__ run only once.
   - __Core operations:__ `KillOperation`
 - __`TemporalOperation`:__ have duration.
