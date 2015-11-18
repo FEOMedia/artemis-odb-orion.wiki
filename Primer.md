@@ -1,6 +1,6 @@
 ## Anatomy of an Operation
 
-Each operation type is bundled together with an Executor. Operations are the _pure data_ part, while Executors performs the logic, similar to how components and entity systems work. 
+Each operation type is bundled together with an Executor. Operations are the _pure data_ part, while Executors perform the logic, similar to how components and entity systems work. 
 
 Executors must be annotated with `@Wire`, even if they don't inject any fields. Instantiation and injection happen only once per type and world - each Executor is exclusively tied to a single Operation class, so refrain from storing per-Operation state in Executors. Failing to do so breaks serialization.
 
